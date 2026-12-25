@@ -55,16 +55,16 @@ TOOLS = [
 def run_tool(tool_call):
     function_name = tool_call.function.name
     function_args = {}
-        try:
-            function_args = json.loads(tool_call.function.arguments or "{}")
-            log(f"{function_name}({function_args})")
-            func = FUNCTION_NAME_TO_FUNCTION_MAP[function_name]
-            result = func(**function_args)
-        except Exception as e:
-            result = f"Error while calling tool {function_name}: {e}"
+    try:
+        function_args = json.loads(tool_call.function.arguments or "{}")
+        log(f"{function_name}({function_args})")
+        func = FUNCTION_NAME_TO_FUNCTION_MAP[function_name]
+        result = func(**function_args)
+    except Exception as e:
+        result = f"Error while calling tool {function_name}: {e}"
 
-        log(f"  {result}")
-        return result
+    log(f"  {result}")
+    return result
     
 FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time":get_current_time,
